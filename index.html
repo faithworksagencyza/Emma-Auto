@@ -388,7 +388,7 @@
       </button>
 
       <!-- Top Center Logo Spotlight -->
-      <a href="#top" class="flex items-center justify-center shrink-0 group">
+      <a id="headerLogoLink" href="#top" class="flex items-center justify-center shrink-0 group transition-opacity duration-150">
         <img
           src="Emma Auto Transparent_2.jpg"
           alt="Emma Auto Mechanical Car Service Logo"
@@ -541,9 +541,13 @@
       <div id="hotspotsContainer" class="hotspots-overlay lg:col-span-7 relative min-h-[340px] sm:min-h-[430px] lg:min-h-[480px] flex items-center justify-center">
 
         <!-- 1. ENGINE REPAIRS -->
-        <div id="hsEngine" class="hotspot-item hotspot-tl absolute top-[24%] left-[4%] flex items-start gap-2 max-w-[230px] z-20">
-          <div class="text-right hotspot-trigger rounded-md bg-[#090f17]/75 backdrop-blur-sm border border-[#2b8ae8]/35 px-3 py-2 hover:border-[#2b8ae8]/75" onclick="toggleHotspot('hsEngine')">
-            <div class="hotspot-title text-[12px] sm:text-[13px] font-bold tracking-wider text-white uppercase drop-shadow flex items-center justify-end gap-1.5">
+        <div id="hsEngine" class="hotspot-item hotspot-tl absolute top-[18%] left-[12%] flex items-start gap-2 max-w-[235px] z-20">
+          <svg class="w-14 h-24 overflow-visible shrink-0 pointer-events-none" viewBox="0 0 60 95" fill="none">
+            <polyline points="60,14 38,14 8,86" stroke="#1e7de2" stroke-width="1.5" />
+            <circle cx="8" cy="86" r="4" fill="#7cc5ff" />
+          </svg>
+          <div class="text-left hotspot-trigger rounded-md bg-[#090f17]/75 backdrop-blur-sm border border-[#2b8ae8]/35 px-3 py-2 hover:border-[#2b8ae8]/75" onclick="toggleHotspot('hsEngine')">
+            <div class="hotspot-title text-[12px] sm:text-[13px] font-bold tracking-wider text-white uppercase drop-shadow flex items-center justify-start gap-1.5">
               <span>Engine Repairs</span>
               <span class="hotspot-caret">&#9660;</span>
             </div>
@@ -556,10 +560,6 @@
               </div>
             </div>
           </div>
-          <svg class="w-14 h-20 overflow-visible shrink-0 pointer-events-none" viewBox="0 0 60 80" fill="none">
-            <polyline points="0,14 22,14 52,72" stroke="#1e7de2" stroke-width="1.5" />
-            <circle cx="52" cy="72" r="4" fill="#7cc5ff" />
-          </svg>
         </div>
 
         <!-- 2. ELECTRICAL SYSTEMS -->
@@ -649,10 +649,10 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>
           <span class="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-[#48a6ff] mb-2">
-            Real Durban Workshop Results
+            Our Work &bull; Real Workshop Results
           </span>
           <h2 class="font-display italic font-extrabold text-3xl sm:text-4xl lg:text-[42px] uppercase tracking-tight leading-none">
-            <span class="metallic-text">OUR</span> <span class="logo-auto-blue">WORK</span>
+            <span class="metallic-text">OUR</span> <span class="logo-auto-blue">SERVICES</span>
           </h2>
         </div>
         <p class="text-sm text-slate-300/90 max-w-xl leading-relaxed">
@@ -1007,7 +1007,7 @@
 
         // Position hotspots accurately for the Car (Mercedes-AMG GT)
         hsEngine.style.display = 'flex';
-        hsEngine.style.top = '24%'; hsEngine.style.left = '4%';
+        hsEngine.style.top = '18%'; hsEngine.style.left = '12%';
         hsElectrical.style.top = '18%'; hsElectrical.style.right = '2%';
         hsBrakes.style.bottom = '27%'; hsBrakes.style.left = '4%';
         hsClutch.style.bottom = '29%'; hsClutch.style.left = '44%';
@@ -1116,6 +1116,18 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
+
+    // Fade out top center logo smoothly as the user scrolls down
+    window.addEventListener('scroll', () => {
+      const logoLink = document.getElementById('headerLogoLink');
+      if (!logoLink) return;
+      const scrollY = window.scrollY || window.pageYOffset;
+      const fadeEnd = 180; // px scrolled before logo is fully hidden
+      const opacity = Math.max(0, 1 - scrollY / fadeEnd);
+      logoLink.style.opacity = opacity.toFixed(2);
+      logoLink.style.transform = `translateY(${-((1 - opacity) * 16).toFixed(1)}px)`;
+      logoLink.style.pointerEvents = opacity <= 0.05 ? 'none' : 'auto';
+    }, { passive: true });
   </script>
 </body>
 </html>
